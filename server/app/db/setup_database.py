@@ -1,5 +1,6 @@
 """Deletes the local database and builds it again with demo data."""
 
+import sys
 from pathlib import Path
 
 from pymysql.constants import CLIENT
@@ -31,6 +32,15 @@ def setup_database(with_demo_data=True):
                 pass
 
 
+def database_exists():
+    config = load_config()
+    with open_connection(config) as db, db.cursor() as cursor:
+        return cursor.execute("SHOW DATABASES LIKE %s", (config["DB_NAME"],)) > 0
+
+
 if __name__ == "__main__":
-    setup_database()
-    print("Database ready. Log in with demo@techtrek.dev / Password123!")
+    if "--if-missing" in sys.argv and database_exists():
+        print("Database already exists, so it was left as it is.")
+    else:
+        setup_database()
+        print("Database ready. Log in with demo@techtrek.dev / Password123!")

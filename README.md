@@ -18,76 +18,34 @@ Copy the `accounts` feature to build your own.
 ## Prerequisites
 
 - [Node.js LTS](https://nodejs.org) (the version in `.nvmrc`)
-- [Python 3.12](https://www.python.org/downloads/) (or Anaconda)
-- [MySQL 8](https://dev.mysql.com/downloads/mysql/), running on your computer. Remember the root password you choose.
+- [Python 3.12](https://www.python.org/downloads/) or newer (Anaconda works too)
+- MySQL 8, from [WAMP](https://www.wampserver.com/en/) or the [MySQL website](https://dev.mysql.com/downloads/mysql/)
 - [Git](https://git-scm.com) and [Postman](https://www.postman.com/downloads/)
 - Optional: GitHub Desktop, and HeidiSQL to look inside the database
 
 ## Quick start
 
-**1. Clone the repository and open the folder**
+1. Start MySQL. With WAMP, open it and wait for the icon to turn green.
+2. Run:
 
-```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
-```
+   ```bash
+   git clone <your-repo-url>
+   cd <your-repo-folder>
+   npm run dev
+   ```
 
-**2. Create a Python environment and turn it on**
+3. Open http://localhost:5173 and log in with `demo@techtrek.dev` / `Password123!`.
 
-```bash
-# Windows (PowerShell)
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
+The first run installs everything, asks for your MySQL password and creates the database. After that, `npm run dev` just starts the app.
 
-# macOS / Linux
-python3.12 -m venv .venv
-source .venv/bin/activate
-
-# Anaconda
-conda create -n techtrek python=3.12
-conda activate techtrek
-```
-
-Turn it on again each time you open a new terminal.
-
-**3. Install everything**
-
-```bash
-pip install -r server/requirements-dev.txt
-npm install
-npm install --prefix client
-```
-
-**4. Create your settings files**
-
-```bash
-# Windows (PowerShell)
-copy server\.env.example server\.env
-copy client\.env.example client\.env
-
-# macOS / Linux
-cp server/.env.example server/.env
-cp client/.env.example client/.env
-```
-
-Open `server/.env` and set `DB_PASSWORD` to your MySQL password.
-
-**5. Create the database and start the app**
-
-```bash
-npm run db:setup
-npm run dev
-```
-
-Open http://localhost:5173 and log in with `demo@techtrek.dev` / `Password123!`.
+When a teammate adds a package, run `npm run setup` after you pull.
 
 **Something not working?**
 
-- _Running scripts is disabled_ (Windows): run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then try again.
-- _Missing settings: DB_PASSWORD_: your MySQL user has no password. Give it one, then add it to `server/.env`.
 - _Access denied for user_: `DB_USER` or `DB_PASSWORD` in `server/.env` is wrong.
-- _Can't connect to MySQL server_: MySQL is not running.
+- _Can't connect to MySQL server_ or _temporarily unavailable_: MySQL is not running.
 - _Port 5000 is in use on a Mac_: turn off AirPlay Receiver in System Settings.
+- _Unknown column_ or _table doesn't exist_: a teammate changed the tables. Run `npm run db:setup`, which deletes your local data.
 
 ## Project structure
 
@@ -112,6 +70,7 @@ Open http://localhost:5173 and log in with `demo@techtrek.dev` / `Password123!`.
 │   │   ├── common/           Shared code: responses, errors, login check, logs
 │   │   └── features/         One folder per feature: auth, accounts, health
 │   └── tests/                One test file per feature
+├── scripts/                  First-time setup, and running Python for npm
 ├── docs/                     Architecture, API contract, Postman collection
 └── package.json              Commands that run both apps
 ```
@@ -157,17 +116,18 @@ This example adds a feature called `goals`.
 
 ## Scripts
 
-Run these from the main folder with the Python environment turned on.
+Run these from the main folder.
 
-| Command                | What it does                                                      |
-| ---------------------- | ----------------------------------------------------------------- |
-| `npm run dev`          | Starts the server (port 5000) and the client (port 5173)          |
-| `npm run db:setup`     | **Deletes** the local database and builds it again with demo data |
-| `npm test`             | Runs all tests, using a separate `techtrek_test` database         |
-| `npm run lint`         | Looks for mistakes in the code                                    |
-| `npm run format`       | Tidies up the code style                                          |
-| `npm run format:check` | Checks the code style without changing anything                   |
-| `npm run build`        | Builds the client for production                                  |
+| Command                | What it does                                                         |
+| ---------------------- | -------------------------------------------------------------------- |
+| `npm run dev`          | Starts the server (port 5000) and the client (port 5173)             |
+| `npm run setup`        | Installs packages and anything else that is missing. Keeps your data |
+| `npm run db:setup`     | **Deletes** the local database and builds it again with demo data    |
+| `npm test`             | Runs all tests, using a separate `techtrek_test` database            |
+| `npm run lint`         | Looks for mistakes in the code                                       |
+| `npm run format`       | Tidies up the code style                                             |
+| `npm run format:check` | Checks the code style without changing anything                      |
+| `npm run build`        | Builds the client for production                                     |
 
 ## CI/CD
 
@@ -183,12 +143,7 @@ GitHub Pages only hosts the frontend. Without `VITE_API_BASE_URL`, the site show
 
 ## Git workflow
 
-1. Create a branch for each piece of work: `git switch -c feat/savings-goals`
-2. Commit small changes often. Start each message with its type:
-   - `feat:` new feature
-   - `fix:` bug fix
-   - `docs:` documentation
-   - `test:` tests
-   - `chore:` anything else
+1. Create a branch for each piece of work: `git switch -c savings-goals`
+2. Commit small changes often. Say what changed in plain words, such as "Add savings goals page" or "Fix login error message".
 3. Open a pull request into `main` and wait for CI to pass.
 4. Before changing an endpoint, agree on it in `docs/api-contract.md` so frontend and backend stay in sync.

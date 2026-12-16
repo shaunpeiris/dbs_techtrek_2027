@@ -10,7 +10,6 @@ REQUIRED_SETTINGS = [
     "DB_HOST",
     "DB_PORT",
     "DB_USER",
-    "DB_PASSWORD",
     "DB_NAME",
     "JWT_SECRET",
     "JWT_EXPIRY_MINUTES",
@@ -28,6 +27,8 @@ def load_config():
         )
 
     config = {name: os.environ[name] for name in REQUIRED_SETTINGS}
+    # Can be blank, which is usual for WAMP
+    config["DB_PASSWORD"] = os.getenv("DB_PASSWORD", "")
     config["DB_PORT"] = int(config["DB_PORT"])
     config["JWT_EXPIRY_MINUTES"] = int(config["JWT_EXPIRY_MINUTES"])
     config["CORS_ORIGINS"] = [origin.strip() for origin in config["CORS_ORIGINS"].split(",")]
