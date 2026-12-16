@@ -1,0 +1,18 @@
+{
+  "name": "techtrek-template",
+  "private": true,
+  "scripts": {
+    "db:setup": "cd server && python -m app.db.setup_database",
+    "dev": "concurrently --kill-others --names server,client npm:dev:server npm:dev:client",
+    "dev:server": "cd server && flask --app wsgi run --port 5000",
+    "dev:client": "npm run dev --prefix client",
+    "lint": "cd server && ruff check . && npm run lint --prefix ../client",
+    "format": "cd server && ruff format . && npm run format --prefix ../client",
+    "format:check": "cd server && ruff format --check . && npm run format:check --prefix ../client",
+    "test": "cd server && pytest && npm test --prefix ../client",
+    "build": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
