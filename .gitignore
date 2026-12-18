@@ -13,5 +13,6 @@ __pycache__/
 
 # Editors and OS
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .DS_Store

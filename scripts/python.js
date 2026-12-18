@@ -1,4 +1,4 @@
-// Runs the project's own Python inside the server folder, so nobody has to activate it first
+// Runs the project's own Python inside the backend folder, so nobody has to activate it first
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -11,5 +11,5 @@ if (!existsSync(python)) {
   process.exit(1);
 }
 
-const result = spawnSync(python, process.argv.slice(2), { cwd: "server", stdio: "inherit" });
+const result = spawnSync(python, process.argv.slice(2), { cwd: "backend", stdio: "inherit" });
 process.exit(result.status ?? 1);

@@ -2,15 +2,15 @@
 
 ```mermaid
 flowchart LR
-  user([User]) --> client[React + Axios]
-  client -- JSON over HTTP --> server[Flask REST API]
-  server -- SQL --> db[(MySQL)]
+  user([User]) --> frontend[React + Axios]
+  frontend -- JSON over HTTP --> backend[Flask REST API]
+  backend -- SQL --> db[(MySQL)]
 
   repo[GitHub repository] --> ci[GitHub Actions]
-  ci -- publishes the client --> pages[GitHub Pages]
+  ci -- publishes the frontend --> pages[GitHub Pages]
 ```
 
-A request passes through the server one layer at a time:
+A request passes through the backend one layer at a time:
 
 ```mermaid
 flowchart LR
@@ -70,5 +70,5 @@ On a real server, set `APP_ENV=production` and `FLASK_DEBUG=0`, and use a MySQL 
 
 - **Health check:** `GET /api/health` returns 200 when the server and database work, and 503 when the database is down. A monitoring tool can call it to measure downtime.
 - **Logs:** each request is one line of JSON with its path, status and duration, so slow or failing endpoints are easy to find.
-- **Errors:** every error has the same shape, so the client can always show a clear message.
+- **Errors:** every error has the same shape, so the frontend can always show a clear message.
 - **When the database is down:** users see "The service is temporarily unavailable. Please try again shortly." If they refresh the page, they go to the login page until the database is back. The server keeps running and recovers by itself.

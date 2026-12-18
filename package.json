@@ -6,14 +6,14 @@
     "setup": "node scripts/setup.js",
     "db:setup": "node scripts/python.js -m app.db.setup_database",
     "predev": "node scripts/setup.js --first-time-only",
-    "dev": "concurrently --kill-others --names server,client npm:dev:server npm:dev:client",
-    "dev:server": "node scripts/python.js -m flask --app wsgi run --port 5000",
-    "dev:client": "npm run dev --prefix client",
-    "lint": "node scripts/python.js -m ruff check . && npm run lint --prefix client",
-    "format": "node scripts/python.js -m ruff format . && npm run format --prefix client",
-    "format:check": "node scripts/python.js -m ruff format --check . && npm run format:check --prefix client",
-    "test": "node scripts/python.js -m pytest && npm test --prefix client",
-    "build": "npm run build --prefix client"
+    "dev": "concurrently --kill-others --names backend,frontend npm:dev:backend npm:dev:frontend",
+    "dev:backend": "node scripts/python.js -m flask --app wsgi run --port 5000",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "lint": "node scripts/python.js -m ruff check . && npm run lint --prefix frontend",
+    "format": "node scripts/python.js -m ruff format . && npm run format --prefix frontend",
+    "format:check": "node scripts/python.js -m ruff format --check . && npm run format:check --prefix frontend",
+    "test": "node scripts/python.js -m pytest && npm test --prefix frontend",
+    "build": "npm run build --prefix frontend"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

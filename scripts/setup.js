@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 
 // "npm run dev" calls this every time, but only the first time needs the work below
-if (process.argv.includes("--first-time-only") && existsSync("server/.env")) process.exit();
+if (process.argv.includes("--first-time-only") && existsSync("backend/.env")) process.exit();
 
 function run(command) {
   execSync(command, { stdio: "inherit" });
@@ -49,19 +49,19 @@ try {
     "node scripts/python.js -m pip install --quiet --disable-pip-version-check -r requirements-dev.txt",
   );
   run("npm install --no-fund");
-  run("npm install --no-fund --prefix client");
+  run("npm install --no-fund --prefix frontend");
 } catch {
   stop("Installing packages failed. Check the message above, then run: npm run setup");
 }
 
-if (!existsSync("client/.env")) copyFileSync("client/.env.example", "client/.env");
+if (!existsSync("frontend/.env")) copyFileSync("frontend/.env.example", "frontend/.env");
 
-if (!existsSync("server/.env")) {
+if (!existsSync("backend/.env")) {
   // Quotes keep special characters in the password safe
   const password = (await askForPassword()).replace(/[\\']/g, "\\$&");
-  const example = readFileSync("server/.env.example", "utf8");
+  const example = readFileSync("backend/.env.example", "utf8");
   writeFileSync(
-    "server/.env",
+    "backend/.env",
     example.replace("DB_PASSWORD=", () => `DB_PASSWORD='${password}'`),
   );
 }
@@ -71,6 +71,6 @@ try {
 } catch {
   stop(
     "Could not set up the database. Check that MySQL is running and that DB_USER and\n" +
-      "DB_PASSWORD in server/.env are right, then run: npm run setup",
+      "DB_PASSWORD in backend/.env are right, then run: npm run setup",
   );
 }

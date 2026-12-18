@@ -23,7 +23,7 @@ def load_config():
     missing = [name for name in REQUIRED_SETTINGS if not os.getenv(name)]
     if missing:
         raise RuntimeError(
-            f"Missing settings: {', '.join(missing)}. Copy server/.env.example to server/.env."
+            f"Missing settings: {', '.join(missing)}. Copy backend/.env.example to backend/.env."
         )
 
     config = {name: os.environ[name] for name in REQUIRED_SETTINGS}

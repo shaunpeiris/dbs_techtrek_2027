@@ -1,0 +1,19 @@
+{
+  // Hides folders that nobody edits by hand
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true,
+    "**/dist": true
+  },
+  // Groups settings files under one main file. Click its arrow to see them.
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, .editorconfig, .gitattributes, .gitignore, .nvmrc, .prettierrc, .python-version, eslint.config.js, vite.config.js",
+    "requirements.txt": "requirements-dev.txt, pyproject.toml",
+    ".env": ".env.example"
+  }
+}

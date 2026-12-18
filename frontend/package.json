@@ -1,5 +1,5 @@
 {
-  "name": "techtrek-client",
+  "name": "techtrek-frontend",
   "private": true,
   "type": "module",
   "scripts": {
